@@ -1,0 +1,18 @@
+{
+  "name": "Number Quest",
+  "short_name": "NumberQuest",
+  "description": "Mobil Matematik Bulmaca Oyunu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

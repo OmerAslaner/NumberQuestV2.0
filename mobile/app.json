@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Number Quest",
+    "slug": "number-quest",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070913",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#070913"
+    },
+    "plugins": [
+      [
+        "@react-native-firebase/app",
+        {}
+      ],
+      [
+        "@react-native-firebase/crashlytics",
+        {}
+      ],
+      "expo-asset",
+      "@react-native-google-signin/google-signin"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.m44gaming.NumberQuest"
+    },
+    "android": {
+      "package": "com.m44gaming.NumberQuest",
+      "googleServicesFile": "./google-services.json"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9699fb7d-91a8-46b8-8304-6401379b97e0"
+      }
+    }
+  }
+}

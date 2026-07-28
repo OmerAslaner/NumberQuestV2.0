@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Number Quest v2.0</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css?v=2.0.3">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Background decorative glows -->
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+        <!-- Main Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-stars-display glass-panel">
+                <i class="fa-solid fa-star"></i> <span id="start-total-stars">0</span>
+            </div>
+            <h1 class="game-logo">Number <span class="accent-text">Quest</span></h1>
+            <p class="game-subtitle" data-loc="subtitle">Mobil Matematik Bulmaca Oyunu</p>
+            <div id="current-level-display" class="current-level-display">
+                <span data-loc="continue_level">Kaldığınız Bölüm:</span> <strong id="start-level-number">Seviye 1</strong>
+            </div>
+            <div class="menu-buttons">
+                <button id="play-button" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-play"></i> <span data-loc="play">Başla</span>
+                </button>
+                <button id="menu-settings-button" class="btn btn-secondary">
+                    <i class="fa-solid fa-gear"></i> <span data-loc="settings">Ayarlar</span>
+                </button>
+            </div>
+            <div class="menu-pill-buttons">
+                <button id="btn-menu-roadmap" class="pill-btn">
+                    <i class="fa-solid fa-map"></i> <span data-loc="roadmap_tab">Yol Haritası</span>
+                </button>
+                <button id="btn-menu-themes" class="pill-btn">
+                    <i class="fa-solid fa-palette"></i> <span data-loc="themes_tab">Temalar</span>
+                </button>
+                <button id="btn-menu-stars" class="pill-btn">
+                    <i class="fa-solid fa-star"></i> <span data-loc="stars_tab">Yıldızlar</span>
+                </button>
+                <button id="btn-menu-daily" class="pill-btn">
+                    <i class="fa-solid fa-calendar-check"></i> <span data-loc="daily_tab">Günlük Görev</span>
+                </button>
+                <button id="btn-menu-achievements" class="pill-btn">
+                    <i class="fa-solid fa-trophy"></i> <span data-loc="achievements_tab">Başarımlar</span>
+                </button>
+                <button id="btn-menu-shop" class="pill-btn">
+                    <i class="fa-solid fa-shop"></i> <span data-loc="shop_tab">Mağaza</span>
+                </button>
+            </div>
+            <div class="menu-footer">v2.0</div>
+        </div>
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- HUD Header -->
+            <header class="hud-header">
+                <div class="hud-left">
+                    <div class="level-indicator">
+                        <span data-loc="level">Seviye</span> <span id="level-number">1</span>
+                    </div>
+                    <div id="difficulty-badge" class="badge badge-easy">EASY</div>
+                </div>
+                
+                <div class="hud-middle">
+                    <div class="stars-container">
+                        <i class="fa-solid fa-star star active" id="star-1"></i>
+                        <i class="fa-solid fa-star star active" id="star-2"></i>
+                        <i class="fa-solid fa-star star active" id="star-3"></i>
+                    </div>
+                    <div class="timer-display">
+                        <i class="fa-regular fa-clock"></i> <span id="timer-text">00:00</span>
+                    </div>
+                    <div class="moves-display">
+                        <i class="fa-solid fa-route"></i> <span id="moves-text">0/0</span>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="hud-stars-display">
+                        <i class="fa-solid fa-star"></i> <span id="game-total-stars">0</span>
+                    </div>
+                    <button id="game-settings-button" class="icon-btn">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Hint Toast Panel -->
+            <div id="hint-toast" class="hint-toast-panel glass-panel">
+                <div class="hint-toast-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div class="hint-toast-text" id="hint-text">
+                    İpucu mesajı buraya gelecek.
+                </div>
+                <button id="close-hint-btn" class="hint-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Target & Current Values Card -->
+            <div class="hud-values-card glass-panel">
+                <div class="val-box target-box">
+                    <div class="val-label" data-loc="target">HEDEF</div>
+                    <div class="val-num" id="target-value">24</div>
+                </div>
+                <div class="val-divider"></div>
+                <div class="val-box current-box">
+                    <div class="val-label" data-loc="current">MEVCUT</div>
+                    <div class="val-num pulse" id="current-value">5</div>
+                </div>
+            </div>
+
+            <!-- Game Board (Honeycomb SVG/HTML) -->
+            <div class="game-board-container" id="board-container">
+                <svg id="board-svg" class="board-lines"></svg>
+                <div id="board-nodes" class="board-nodes-container"></div>
+            </div>
+
+            <!-- Control Buttons (Undo, Reset, Home, Hint) -->
+            <div class="game-controls">
+                <button id="btn-home" class="control-btn" title="Ana Menü">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button id="btn-hint" class="control-btn hint-btn" title="İpucu Al (3 Yıldız)">
+                    <i class="fa-regular fa-lightbulb"></i>
+                </button>
+                <button id="btn-undo" class="control-btn" title="Geri Al">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button id="btn-reset" class="control-btn" title="Sıfırla">
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                </button>
+            </div>
+
+            <!-- Operator Selector Bar -->
+            <div class="operator-bar glass-panel">
+                <button class="op-btn active" data-op="+"><i class="fa-solid fa-plus"></i></button>
+                <button class="op-btn" data-op="-"><i class="fa-solid fa-minus"></i></button>
+                <button class="op-btn" data-op="*"><i class="fa-solid fa-xmark"></i></button>
+                <button class="op-btn" data-op="/"><i class="fa-solid fa-divide"></i></button>
+            </div>
+
+            <!-- Perfect Clear Splash Overlay -->
+            <div id="perfect-splash" class="perfect-splash-container">
+                <div class="perfect-splash-text">
+                    <i class="fa-solid fa-crown"></i> MÜKEMMEL ÇÖZÜM!
+                    <div class="perfect-splash-sub">+2 ⭐ Mükemmellik Bonusu</div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen Overlay -->
+            <div id="game-over-modal" class="overlay-screen">
+                <div class="modal-content glass-panel text-center">
+                    <div class="game-over-icon error-text">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <h2 class="modal-title" data-loc="game_over_title">Hamleler Bitti!</h2>
+                    <p class="modal-desc" data-loc="game_over_desc">Bu bulmaca için hamle sınırına ulaştınız. Tekrar deneyin!</p>
+                    <button id="btn-game-over-reset" class="btn btn-primary btn-glow">
+                        <i class="fa-solid fa-arrow-rotate-right"></i> <span data-loc="retry">Tekrar Dene</span>
+                    </button>
+                    <button id="btn-game-over-home" class="btn btn-secondary" style="margin-top: 10px; width: 100%;">
+                        <i class="fa-solid fa-house"></i> <span data-loc="home">Ana Menü</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Win Overlay / Success Screen -->
+        <div id="win-screen" class="overlay-screen">
+            <div class="win-card glass-panel text-center">
+                <h2 class="win-title"><span data-loc="completed">SEVİYE TAMAMLANDI!</span></h2>
+                <div class="win-stars">
+                    <i class="fa-solid fa-star win-star" id="win-star-1"></i>
+                    <i class="fa-solid fa-star win-star" id="win-star-2"></i>
+                    <i class="fa-solid fa-star win-star" id="win-star-3"></i>
+                </div>
+                <div class="win-stats">
+                    <p><span data-loc="time">Süre:</span> <strong id="win-time">12s</strong></p>
+                    <p><span data-loc="best_time">En İyi:</span> <strong id="win-best-time">8s</strong></p>
+                </div>
+                <button id="next-level-btn" class="btn btn-primary btn-glow">
+                    <span data-loc="next">Sıradaki Bölüm</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Modal Overlay -->
+        <div id="settings-modal" class="overlay-screen">
+            <div class="settings-card glass-panel">
+                <div class="settings-header">
+                    <h2 data-loc="settings_title">Gelişmiş Ayarlar</h2>
+                    <button id="close-settings-btn" class="icon-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                
+                <div class="settings-body">
+                    <!-- Language Selection -->
+                    <div class="setting-item">
+                        <label><i class="fa-solid fa-language"></i> <span data-loc="setting_language">Dil Seçimi</span></label>
+                        <button id="lang-toggle-btn" class="btn btn-secondary btn-sm">TR / EN</button>
+                    </div>
+
+                    <!-- Theme Selection -->
+                    <div class="setting-item">
+                        <label><i class="fa-solid fa-palette"></i> <span data-loc="setting_theme">Tema</span></label>
+                        <div class="theme-toggle-container">
+                            <span data-loc="theme_light">Aydınlık</span>
+                            <label class="switch">
+                                <input type="checkbox" id="theme-switch">
+                                <span class="slider round"></span>
+                            </label>
+                            <span data-loc="theme_dark">Karanlık</span>
+                        </div>
+                    </div>
+
+                    <!-- BGM Volume -->
+                    <div class="setting-item flex-col">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-music"></i> <span data-loc="setting_bgm">Müzik Seviyesi</span></span>
+                            <span id="bgm-val">80%</span>
+                        </div>
+                        <input type="range" id="bgm-slider" min="0" max="100" value="80" class="neon-slider purple-slider">
+                    </div>
+
+                    <!-- SFX Volume -->
+                    <div class="setting-item flex-col">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-volume-high"></i> <span data-loc="setting_sfx">Ses Efektleri</span></span>
+                            <span id="sfx-val">90%</span>
+                        </div>
+                        <input type="range" id="sfx-slider" min="0" max="100" value="90" class="neon-slider cyan-slider">
+                    </div>
+                </div>
+
+                <div class="settings-footer">
+                    <button id="reset-progress-btn" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-trash-can"></i> <span data-loc="reset_progress">İlerlemeyi Sıfırla</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Screen -->
+        <div id="roadmap-screen" class="screen">
+            <header class="hud-header">
+                <button id="btn-roadmap-back" class="icon-btn" title="Geri">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="level-indicator">
+                    <span data-loc="roadmap_title">Yol Haritası</span>
+                </div>
+                <div class="hud-right">
+                    <div id="roadmap-theme-badge" class="badge badge-easy">EASY</div>
+                </div>
+            </header>
+            
+            <div id="roadmap-scroll-container" class="roadmap-scroll-container glass-panel">
+                <svg id="roadmap-svg-path" class="roadmap-svg-path"></svg>
+                <div id="roadmap-nodes-container" class="roadmap-nodes-container"></div>
+            </div>
+        </div>
+
+        <!-- Themes Info Modal -->
+        <div id="themes-modal" class="overlay-screen">
+            <div class="themes-card glass-panel">
+                <div class="modal-header">
+                    <h2 data-loc="themes_title">Zorluk Temaları</h2>
+                    <button id="close-themes-btn" class="icon-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body themes-grid">
+                    <div class="theme-info-row theme-easy">
+                        <div class="theme-info-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="theme-info-content">
+                            <h3>EASY (Seviye 1 - 50)</h3>
+                            <p data-loc="theme_easy_desc">Yeşil ve pastel tonlar. Doğa sesleri ve basit bulmacalar.</p>
+                        </div>
+                    </div>
+                    <div class="theme-info-row theme-normal">
+                        <div class="theme-info-icon"><i class="fa-solid fa-city"></i></div>
+                        <div class="theme-info-content">
+                            <h3>NORMAL (Seviye 51 - 100)</h3>
+                            <p data-loc="theme_normal_desc">Mavi ve gümüş tonları. Odaklanmış teknolojik atmosfer.</p>
+                        </div>
+                    </div>
+                    <div class="theme-info-row theme-hard">
+                        <div class="theme-info-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="theme-info-content">
+                            <h3>HARD (Seviye 101 - 150)</h3>
+                            <p data-loc="theme_hard_desc">Mor ve neon renkler. Hızlı ritimli müzikler ve siberpunk tasarım.</p>
+                        </div>
+                    </div>
+                    <div class="theme-info-row theme-impossible">
+                        <div class="theme-info-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="theme-info-content">
+                            <h3>IMPOSSIBLE (Seviye 151 - 200)</h3>
+                            <p data-loc="theme_impossible_desc">Turuncu ve koyu altın. Yoğun stres ve volkanik magma teması.</p>
+                        </div>
+                    </div>
+                    <div class="theme-info-row theme-suicide">
+                        <div class="theme-info-icon"><i class="fa-solid fa-skull"></i></div>
+                        <div class="theme-info-content">
+                            <h3>SUICIDE (Seviye 201+)</h3>
+                            <p data-loc="theme_suicide_desc">Kan kırmızısı ve kömür karası. Kaotik ve distopik uzay boşluğu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stars Info Modal -->
+        <div id="stars-modal" class="overlay-screen">
+            <div class="stars-card glass-panel">
+                <div class="modal-header">
+                    <h2 data-loc="stars_title">Yıldız Limitleri</h2>
+                    <button id="close-stars-btn" class="icon-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-subtitle" data-loc="stars_intro">3 Yıldız kazanmak için her zorluk seviyesinin zaman sınırları:</p>
+                    <div class="star-limits-list">
+                        <div class="limit-row">
+                            <span class="badge badge-easy">EASY</span>
+                            <span class="limit-time">&lt; 20 sn</span>
+                        </div>
+                        <div class="limit-row">
+                            <span class="badge badge-normal">NORMAL</span>
+                            <span class="limit-time">&lt; 45 sn</span>
+                        </div>
+                        <div class="limit-row">
+                            <span class="badge badge-hard">HARD</span>
+                            <span class="limit-time">&lt; 90 sn</span>
+                        </div>
+                        <div class="limit-row">
+                            <span class="badge badge-impossible">IMPOSSIBLE</span>
+                            <span class="limit-time">&lt; 180 sn</span>
+                        </div>
+                        <div class="limit-row">
+                            <span class="badge badge-suicide">SUICIDE</span>
+                            <span class="limit-time">&lt; 300 sn</span>
+                        </div>
+                    </div>
+                    <div class="stars-footer-desc" data-loc="stars_footer">
+                        Zorluk arttıkça, 3 yıldız kazanmak için tanınan süre logaritmik olarak genişler.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div id="shop-modal" class="overlay-screen">
+            <div class="modal-content glass-panel">
+                <h2 class="modal-title"><i class="fa-solid fa-shop"></i> <span data-loc="shop_title">Kozmetik Mağazası</span></h2>
+                <p class="modal-subtitle" data-loc="shop_subtitle">Yıldızlarınızı harcayarak yeni temalar satın alın!</p>
+                
+                <div class="shop-list">
+                    <!-- Theme Item 1 -->
+                    <div class="shop-item glass-panel" data-shop-theme="classic">
+                        <div class="shop-item-info">
+                            <h3>Classic Neon</h3>
+                            <p data-loc="theme_classic_desc">Varsayılan koyu mavi/siber tema.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-shop" data-theme-btn="classic" data-loc="equip">Kullan</button>
+                    </div>
+                    <!-- Theme Item 2 -->
+                    <div class="shop-item glass-panel" data-shop-theme="neon">
+                        <div class="shop-item-info">
+                            <h3>Neon Cyberpunk</h3>
+                            <p data-loc="theme_neon_desc">Canlı pembe ve parlak sarı renkler.</p>
+                        </div>
+                        <button class="btn btn-primary btn-shop" data-theme-btn="neon"><i class="fa-solid fa-star"></i> 20</button>
+                    </div>
+                    <!-- Theme Item 3 -->
+                    <div class="shop-item glass-panel" data-shop-theme="retro">
+                        <div class="shop-item-info">
+                            <h3>Retro Arcade</h3>
+                            <p data-loc="theme_retro_desc">Piksel hissi veren yeşil CRT teması.</p>
+                        </div>
+                        <button class="btn btn-primary btn-shop" data-theme-btn="retro"><i class="fa-solid fa-star"></i> 40</button>
+                    </div>
+                </div>
+                
+                <button id="close-shop-btn" class="btn btn-secondary btn-full" data-loc="close" style="margin-top: 15px;">Kapat</button>
+            </div>
+        <!-- Achievements Modal -->
+        <div id="achievements-modal" class="overlay-screen">
+            <div class="achievements-card glass-panel">
+                <div class="modal-header">
+                    <h2><i class="fa-solid fa-trophy accent-text"></i> <span data-loc="achievements_title">Başarımlar</span></h2>
+                    <button id="close-achievements-btn" class="icon-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="achievements-body">
+                    <div class="achievements-list" id="achievements-container">
+                        <!-- Populated dynamically in app.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Notification Toast -->
+        <div id="achievement-toast" class="achievement-toast-panel glass-panel">
+            <div class="achievement-toast-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="achievement-toast-content">
+                <div class="achievement-toast-title" data-loc="achievement_unlocked">Başarım Kazanıldı!</div>
+                <div class="achievement-toast-desc" id="achievement-desc">İlk Adım (+1 ⭐)</div>
+            </div>
+        </div>
+
+        <!-- Interactive Tutorial Overlay -->
+        <div id="tutorial-overlay" class="tutorial-mask">
+            <div class="tutorial-dialog glass-panel">
+                <p id="tutorial-text">Tutorial step description</p>
+                <div class="tutorial-actions">
+                    <button id="tutorial-skip" class="btn btn-secondary btn-sm" data-loc="skip">Atla</button>
+                    <button id="tutorial-next" class="btn btn-primary btn-sm" data-loc="next_step">Devam Et</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS Logic -->
+    <script src="app.js?v=2.0.3"></script>
+</body>
+</html>

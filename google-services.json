@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "14312300111",
+    "project_id": "number-quest-4ada7",
+    "storage_bucket": "number-quest-4ada7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:14312300111:android:239c2a855afd3cccb2d43a",
+        "android_client_info": {
+          "package_name": "com.m44gaming.NumberQuest"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "14312300111-mg64ksl3djsam0um2hlkl6nbsvpd9m4k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNimAqDfxq_LnNW-LS9E64OVrJEZ_urwk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "14312300111-mg64ksl3djsam0um2hlkl6nbsvpd9m4k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
