@@ -1,0 +1,264 @@
+<!DOCTYPE html><html class="dark" lang="tr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Archivo+Narrow:wght@400..700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=anybody:wght@100..900&amp;family=archivoNarrow:wght@100..900&amp;family=jetbrainsMono:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .clipped-corner {
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(255, 181, 153, 0.3);
+        }
+        .neon-glow-secondary {
+            box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+        }
+        .phone-frame {
+            border: 8px solid #1e2024;
+            border-radius: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            /* Ensure the content inside doesn't get cropped */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 25px;
+            background: #1e2024;
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+            z-index: 10;
+        }
+        .kinetic-bg {
+            background: radial-gradient(circle at top right, rgba(0, 224, 255, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(255, 95, 0, 0.1), transparent),
+                        #111318;
+        }
+        /* Fix for full screenshot visibility */
+        .screenshot-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Shows full image without cropping */
+            background-color: #0c0e12;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#a63b00",
+                      "background": "#111318",
+                      "tertiary-fixed-dim": "#d1bcff",
+                      "on-primary-fixed-variant": "#7f2b00",
+                      "surface-tint": "#ffb599",
+                      "surface-container-high": "#282a2e",
+                      "on-tertiary-fixed": "#23005b",
+                      "on-surface-variant": "#e4bfb1",
+                      "on-secondary-fixed": "#001f25",
+                      "on-secondary-container": "#005f6d",
+                      "tertiary": "#d1bcff",
+                      "surface": "#111318",
+                      "inverse-on-surface": "#2f3035",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "#e2e2e8",
+                      "on-secondary": "#00363f",
+                      "on-tertiary-fixed-variant": "#5700c9",
+                      "on-secondary-fixed-variant": "#004e5a",
+                      "on-tertiary": "#3c0090",
+                      "surface-dim": "#111318",
+                      "on-error": "#690005",
+                      "on-surface": "#e2e2e8",
+                      "surface-container-low": "#1a1c20",
+                      "on-primary-container": "#531a00",
+                      "on-primary": "#5a1c00",
+                      "on-background": "#e2e2e8",
+                      "surface-container": "#1e2024",
+                      "secondary-fixed-dim": "#00daf8",
+                      "tertiary-container": "#a37cff",
+                      "outline": "#ab8a7d",
+                      "on-primary-fixed": "#370e00",
+                      "primary-fixed-dim": "#ffb599",
+                      "secondary-container": "#00e0ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "primary-fixed": "#ffdbce",
+                      "surface-container-lowest": "#0c0e12",
+                      "surface-variant": "#333539",
+                      "secondary-fixed": "#a5eeff",
+                      "secondary": "#b9f1ff",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#333539",
+                      "surface-bright": "#37393e",
+                      "on-tertiary-container": "#380086",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#5b4137",
+                      "primary-container": "#ff5f00",
+                      "primary": "#ffb599"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "32px",
+                      "gutter": "12px",
+                      "stack-sm": "8px",
+                      "container-margin": "20px",
+                      "unit": "4px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["jetbrainsMono"],
+                      "headline-lg-mobile": ["anybody"],
+                      "headline-md": ["anybody"],
+                      "headline-lg": ["anybody"],
+                      "body-lg": ["jetbrainsMono"],
+                      "label-caps": ["archivoNarrow"],
+                      "label-stats": ["jetbrainsMono"],
+                      "display-hero": ["anybody"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "32px", "fontWeight": "800"}],
+                      "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "label-stats": ["18px", {"lineHeight": "18px", "fontWeight": "700"}],
+                      "display-hero": ["48px", {"lineHeight": "44px", "letterSpacing": "-0.04em", "fontWeight": "900"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<div class="flex flex-col items-center justify-center p-8 space-y-24 bg-surface-container-lowest">
+<!-- SCREEN 1: HERO -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-between p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center space-y-2">
+<h1 class="font-display-hero text-display-hero text-primary uppercase italic leading-none tracking-tighter">Number Quest</h1>
+<p class="font-headline-md text-headline-md text-secondary-container italic">Matematik Macerası</p>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black mt-4 transform rotate-3">
+<img alt="Game Splash Screen" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk5TqTJoLKurMSiCZ-c5_hZ2zzLg5DIdUpEtuDlCDRKIc6fW9_Lzoq5sTBXPX-7z2rKSiTfkrxxI1L6ukrXoz_MN7RPEeNPgZTN95XonmmLR2Nyyd8Ld2R3_07GhqgzMpm31QHMLGMGSXcUy_IYyJsBOU7Ot7wj3vtBkPuVzGz4UF8b4BlXsljwSE53XxwMguFcKmIG6vUcZuDg_95dujR82jEEMNVED1Nqrc60qkMDQzRBMzan_qaMBBYcoNvFeWrF64" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute bottom-[-10%] left-[-10%] w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="absolute top-[-5%] right-[-5%] w-80 h-80 bg-secondary-container/20 blur-[120px] rounded-full"></div>
+</section>
+<!-- SCREEN 2: GAMEPLAY -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase italic">SAYILARI BİRLEŞTİR, HEDEFE ULAŞ</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black transform -rotate-2">
+<img alt="Gameplay Mechanics" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABWHbnz8kMCuHkfCw-sQgpOUNIW-ReMHIurazZ4KQNLqVyaf0ECnUaX6dwSUPDhk9PJgM0kk1bisrq_9eJmkqtNso8exJM511vZz_nZnsnDJXXDFrn-hlUdjJCLMmgH3hdwHck8m4ZgThZ-RTGFXV8n6QfrVl76V9ecpH5TQLr9qe24j5IvxcNqE3LiJPZf9N396r1nFp5B97WTMbsMjz7vqp1jd4DH4Z9zVuINsvw5y8TqPqJ8csq7xO2BicRuMzr3VU" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #ff5f00 1px, transparent 0); background-size: 24px 24px;"></div>
+</section>
+<!-- SCREEN 3: ROADMAP -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-secondary-container italic uppercase">YÜZLERCE ZORLU SEVİYE</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black">
+<img alt="Level Map Progression" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzdJS0yxxbiyj-CMKj2N24ABjnzUIz7SSar1BWGJ9DHrQCz8Iiv4iXnJKIkiwplzZ_zxxmKYX6zryHcIFWQkGoO7624Tu-C904L-re-jMmDQP78nxj8jKy88FkbXyOXhuKl-3Yi_uhjjYVGlfx1NEwSB9RoK2xMlJwfmN61F4VRGeAp5nll_YEJxDkaZjQICQgA7km23U0tkrIIhkDt5OZ2NEFycnzd7jJlEpIxdmSsdrguVEJXrAedeXwdTK5G-HlcXQ" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent blur-sm"></div>
+</section>
+<!-- SCREEN 4: LEVELS -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase italic leading-tight">FARKLI ZORLUK MODLARI</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black transform scale-105">
+<img alt="Difficulty Selection" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiPJqKwudld3gxQFHZQXQUIbp1F7PW66cbvxnVXpLldPfmQQB4rzhpuBcEGFjY7ZhCiuyKWfULo0cMoI6m0zc7pmPTiJvI49i70NfdC6ya2kEMzMyrUI2OI0lpR7PQ2Ql6UA_xKFvFrPInKQAoAURyTAj5gqj6N8-_gSlQ1cI2zgC5YBA7Bbm0CiroF00PY9bBGxFxL5bnRojiQolNHDXoLO0mCtG5j-uIPKFvBSfU5K1fQweqQY9Bnnt5QTGHl4JzHng" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary-container/20 rotate-45"></div>
+</section>
+<!-- SCREEN 5: ACHIEVEMENTS -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase italic">BAŞARIMLARI KİLİTLE</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black transform rotate-2">
+<img alt="Achievements UI" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0QJUMTyiwwv7ixsSfhKiuikFJnDpYpcAN5-gdDmQACBMNnY4oKoUYx22UBhnMeGWkTEia1XUmEcr8iSLYdQrMV1_74nSVw-OS0aqQAQ-xG-39jd_-jCDeAKy0Uf6Efmk0ZkLq7h2qaVhttvLsICwTIJfqrWYaHlPnlTyLzaS3wnMMH3xWgQCpwn2Weckdi6T6JNWWcnsQHWL6ITDEDi7O756oxLX00TtWmy9j2GK6fjoKjNb6uT41mNRwkajqqjh2tnY" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute top-1/4 -left-10 w-24 h-24 border-2 border-secondary/30 rounded-full animate-pulse"></div>
+<div class="absolute bottom-1/4 -right-10 w-48 h-48 border-2 border-primary/30 rounded-full animate-pulse"></div>
+</section>
+<!-- SCREEN 6: LOGIC -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-secondary-container italic uppercase">STRATEJİNİ BELİRLE</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black">
+<img alt="Strategic Gameplay Details" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnen97tGWIDl61a8naRl8qqYaCBjVYtQmeGg35q9eIabIMKx2aMgcSfTlwIA4piMLNe2z2QZmdgnWKkIlyIQ1ayffgTont4A0rZH1mNN2JObkSaFvKKTQA1YPEbMPG6TLTvPqzjaVu-deHm7kWuHBscYIduADWQmaiTpF4Ov4k7NIhlxD64FO_QWvIGbnmY9boy85qejK993rNwYjBu-wVyS02YvwXeE2QqT8y397YFzttf5iHwqjY4N7ZgIxS91A_b5I" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-secondary-container/10 to-transparent"></div>
+</section>
+<!-- SCREEN 7: PROGRESSION -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-start p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mt-4 mb-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface italic uppercase">YOL HARİTANI TAMAMLA</h2>
+</div>
+<div class="phone-frame w-[280px] h-[520px] z-10 bg-black transform translate-y-4">
+<img alt="User Journey and Paths" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk8xxHiq72yMYsJKt5qZko2qRSHe8HRH59OPRo7xPzoVatnDaIswfC5VQdGnivC9Or4uL1LCDJLYr_3CocHlpBufLTY_GkoPBe4MfKmuipSkSTVfgPDRRpJiGbT8tPpUlXjnekg54X-Dfh4adj071_nWzQZdbpvR9m7p4VOdnv9CEMYWGYMyoCnd7zUgDfj-SMyORGNUjp51dBMr-_7uujc6fJRNeriXnDQ8w2Dt-3uG0U9bzFWcPZ3BxEQLlnGQV4ohw" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1/4 bg-gradient-to-t from-background to-transparent z-30"></div>
+</section>
+<!-- SCREEN 8: CALL TO ACTION -->
+<section class="relative w-full max-w-[450px] aspect-[9/16] kinetic-bg flex flex-col items-center justify-center p-10 overflow-hidden rounded-[40px] border-4 border-outline-variant shadow-2xl">
+<div class="z-20 text-center mb-6">
+<h2 class="font-display-hero text-headline-lg text-primary uppercase italic mb-4">HEMEN ÜCRETSİZ OYNA!</h2>
+<div class="clipped-corner bg-primary text-black px-8 py-3 font-bold italic text-headline-md inline-block shadow-lg active:scale-95 transition-transform">
+                    ŞİMDİ İNDİR
+                </div>
+</div>
+<div class="phone-frame w-[280px] h-[450px] z-10 bg-black">
+<img alt="Final Call to Action Branding" class="screenshot-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD32BeSG8gtQEcg3fyA6mCu-z2no09oVPXoodQum88UaqtlbvOu16_gAwZ1f6HqH9IZ0zbJOf_0Ev38Cj-LmKBbDTMtb0Fy2UpjYAPUdhOCT4V2xTe7MiRecC3_RJZWx4MjrxnRbCMhPE7BMIOgpMCwArD_K4WnH2ZOQsjH3XhAij7XsppOZt2xZ2sDsZk6zG7wX3aNeowSbpeR3TqBsXjKCPfXkmwCO-tAh-P8xlXGTO9VZSOwhpSKHYF03l9_ZQnpmdc" style="object-fit: cover; object-position: center 45%; transform: scale(1.15);">
+</div>
+</section>
+</div>
+<!-- Decorative UI Elements (Floating HUD Style) -->
+<div class="fixed top-4 right-4 z-50 flex flex-col items-end gap-2 pointer-events-none opacity-50">
+<div class="bg-surface-container-high/80 backdrop-blur-xl border-r-4 border-secondary-container px-4 py-1">
+<span class="font-label-caps text-label-caps text-secondary-container">FPS: 120.0</span>
+</div>
+<div class="bg-surface-container-high/80 backdrop-blur-xl border-r-4 border-primary-container px-4 py-1">
+<span class="font-label-caps text-label-caps text-primary-container">LATENCY: 12ms</span>
+</div>
+</div>
+<script>
+        // Micro-interaction for the CTA button glow
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.clipped-corner');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.classList.add('neon-glow-primary');
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('neon-glow-primary');
+                });
+            });
+        });
+    </script>
+
+
+</body></html>
