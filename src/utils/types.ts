@@ -34,6 +34,23 @@ export interface Connection {
   to: number;
 }
 
+export interface PuzzleDifficultyMetrics {
+  totalRating: number;
+  minSteps: number;
+  gridSize: number;
+  targetValue: number;
+  operatorsUsed: string[];
+}
+
+export interface PuzzleData {
+  grid: HexNode[];
+  connections: Connection[];
+  startNodeId: number;
+  targetValue: number;
+  difficultyRating?: number;
+  metrics?: PuzzleDifficultyMetrics;
+}
+
 export interface HistoryItem {
   nodeId: number;
   value: number;

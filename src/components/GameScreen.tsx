@@ -297,7 +297,7 @@ export default function GameScreen({
     setActiveNodeId(puzzle.startNodeId);
     setActiveOperator('+');
     
-    const limit = isDaily ? 4 : spec.pathLen;
+    const limit = isDaily ? 4 : (puzzle.metrics?.minSteps || spec.pathLen);
     setMovesLeft(limit);
     setMaxMoves(limit);
     

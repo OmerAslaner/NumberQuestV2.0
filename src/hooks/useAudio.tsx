@@ -221,6 +221,66 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    const handleVisibilityChange = () => {
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+
+      if (document.hidden || document.visibilityState === 'hidden') {
+        if (ctx.state === 'running') {
+          ctx.suspend().catch(() => {});
+        }
+      } else if (document.visibilityState === 'visible') {
+        if (ctx.state === 'suspended' && isPlayingBgm) {
+          ctx.resume().catch(() => {});
+        }
+      }
+    };
+
+    const handleWindowBlur = () => {
+      const ctx = audioCtxRef.current;
+      if (ctx && ctx.state === 'running') {
+        ctx.suspend().catch(() => {});
+      }
+    };
+
+    const handleWindowFocus = () => {
+      const ctx = audioCtxRef.current;
+      if (ctx && ctx.state === 'suspended' && isPlayingBgm) {
+        ctx.resume().catch(() => {});
+      }
+    };
+
+    // Global hooks for native WebView AppState events
+    (window as any).__pauseAudio = () => {
+      const ctx = audioCtxRef.current;
+      if (ctx && ctx.state === 'running') {
+        ctx.suspend().catch(() => {});
+      }
+    };
+
+    (window as any).__resumeAudio = () => {
+      const ctx = audioCtxRef.current;
+      if (ctx && ctx.state === 'suspended' && isPlayingBgm) {
+        ctx.resume().catch(() => {});
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('focus', handleWindowFocus);
+    window.addEventListener('pagehide', handleVisibilityChange);
+
+    return () => {
+      delete (window as any).__pauseAudio;
+      delete (window as any).__resumeAudio;
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener('focus', handleWindowFocus);
+      window.removeEventListener('pagehide', handleVisibilityChange);
+    };
+  }, [isPlayingBgm]);
+
+  useEffect(() => {
     return () => {
       if (currentBgmTimeoutRef.current) {
         clearTimeout(currentBgmTimeoutRef.current);

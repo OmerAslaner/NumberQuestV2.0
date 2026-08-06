@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
-  StyleSheet, SafeAreaView, StatusBar, View, Text, TouchableOpacity, ActivityIndicator, Platform, Image, Animated
+  StyleSheet, SafeAreaView, StatusBar, View, Text, TouchableOpacity, ActivityIndicator, Platform, Image, Animated, AppState, AppStateStatus
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import * as Notifications from 'expo-notifications';
@@ -23,7 +23,7 @@ try {
   // Silent fallback when running on Expo Go without native Firebase packages linked
 }
 
-const DEFAULT_GAME_URL = 'https://m4o72w-ip-5-177-250-83.tunnelmole.net';
+const DEFAULT_GAME_URL = 'https://numberquest-five.vercel.app';
 
 // Setup default notification handler behavior
 Notifications.setNotificationHandler({
@@ -161,7 +161,23 @@ export default function App() {
       console.log('Notification tapped: ', response);
     });
 
+    // Handle app background/foreground lifecycle to mute/resume audio
+    const appStateSubscription = AppState.addEventListener('change', (nextAppState: AppStateStatus) => {
+      if (nextAppState === 'background' || nextAppState === 'inactive') {
+        webViewRef.current?.injectJavaScript(`
+          if (window.__pauseAudio) { window.__pauseAudio(); }
+          true;
+        `);
+      } else if (nextAppState === 'active') {
+        webViewRef.current?.injectJavaScript(`
+          if (window.__resumeAudio) { window.__resumeAudio(); }
+          true;
+        `);
+      }
+    });
+
     return () => {
+      appStateSubscription.remove();
       Notifications.removeNotificationSubscription(notificationListener);
       Notifications.removeNotificationSubscription(responseListener);
     };
